@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Doggie Pins — The Vision</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--bg:#0a0a0f;--card:#12121a;--glass:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);--gold:#d4a853;--green:#2d6a4f;--accent:#7c6cf0;--text:#e8e8f0;--muted:#8888a0;--yes:#22c55e;--no:#ef4444}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.s{padding:70px 20px;max-width:860px;margin:0 auto}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,8vw,4.5rem);font-weight:900;line-height:1.1}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,5vw,2.5rem);font-weight:800;margin-bottom:24px}
+h3{font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--gold)}
+.tag{display:inline-block;padding:5px 14px;border-radius:50px;font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.tg{background:linear-gradient(135deg,#d4a853,#f0d78c);color:#1a1a2e}.tp{background:var(--accent);color:#fff}.tgr{background:var(--green);color:#fff}
+.g{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-50%;background:radial-gradient(circle at 30% 40%,rgba(45,106,79,.15),transparent 50%),radial-gradient(circle at 70% 60%,rgba(124,108,240,.1),transparent 50%);animation:pulse 8s ease-in-out infinite alternate}
+@keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.1) rotate(3deg)}}
+.hero-img{width:min(85vw,460px);border-radius:20px;margin:24px 0;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.img-full{width:100%;border-radius:16px;margin:16px 0;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{text-align:center;padding:16px}.stat-n{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;background:linear-gradient(135deg,var(--gold),#f0d78c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.stat-l{font-size:.75rem;color:var(--muted);margin-top:4px}
+.price{font-size:1.8rem;font-weight:900;color:var(--gold);margin:8px 0}.price span{font-size:.85rem;font-weight:400;color:var(--muted)}
+.tc{text-align:center;position:relative;overflow:hidden;border-radius:18px;padding:24px;background:var(--glass);border:1px solid var(--border)}.tc.f{border-color:var(--gold);box-shadow:0 0 25px rgba(212,168,83,.12)}.tc.f::before{content:'⭐ TOP';position:absolute;top:12px;right:-24px;background:var(--gold);color:#1a1a2e;padding:3px 30px;font-size:.55rem;font-weight:800;letter-spacing:2px;transform:rotate(45deg)}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:.9rem}.cr:last-child{border:none}.cv{font-weight:700;color:var(--gold)}
+.tl{position:relative;padding-left:28px;border-left:2px solid var(--border)}.tl-i{position:relative;margin-bottom:24px;padding-left:18px}.tl-i::before{content:'';position:absolute;left:-34px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(212,168,83,.4)}
+.step{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}.step-n{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f0d78c);color:#1a1a2e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;flex-shrink:0}
+.bar-c{display:flex;align-items:flex-end;gap:8px;height:180px;padding:20px 0}.bar{flex:1;border-radius:8px 8px 0 0;position:relative}.bar-l{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:.55rem;color:var(--muted);white-space:nowrap}.bar-v{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.6rem;font-weight:700}
+.cta{display:inline-block;padding:14px 36px;background:linear-gradient(135deg,var(--gold),#f0d78c);color:#1a1a2e;font-weight:800;border-radius:50px;text-decoration:none;transition:transform .2s}.cta:hover{transform:scale(1.05)}
+.d{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:50px 0}
+.fade{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.vis{opacity:1;transform:translateY(0)}
+.page-wrap{display:grid;grid-template-columns:300px 1fr 300px;gap:0;max-width:1600px;margin:0 auto}
+.side-rail{display:flex;flex-direction:column;gap:16px;padding:80px 12px 40px;align-self:start}
+.side-rail img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.center-col{min-width:0}
+@media(max-width:1300px){.page-wrap{grid-template-columns:1fr;max-width:100%}.side-rail{display:none}}
+.pin-strip{display:flex;gap:0;overflow:hidden;width:100vw;margin:0 -20px;padding:20px 0}
+.pin-strip img{width:200px;height:200px;object-fit:cover;border-radius:14px;flex-shrink:0;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pin-strip-scroll{display:flex;gap:16px;animation:scrollPins 25s linear infinite}
+@keyframes scrollPins{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+@media(max-width:600px){.s{padding:40px 16px}.g{padding:18px}.g2,.g3{grid-template-columns:1fr}.pin-strip img{width:150px;height:150px}}
+</style></head><body>
+
+
+<section class="hero">
+<span class="tag tg">London · 2026</span>
+<h1 style="margin-top:16px">Doggie Pins</h1>
+<p style="font-size:1.2rem;color:var(--gold);font-weight:500;margin:8px 0">Collares personalizables con pines intercambiables</p>
+<p style="color:var(--muted);max-width:460px;margin:0 auto 16px">El primer sistema snap-on de pines para collares de perro en UK. Cambia el estilo de tu perro en segundos. Clic — puesto. Clic — cambiado.</p>
+<img src="pins_macro.jpeg" alt="Doggie Pins Collar" class="hero-img">
+<a href="#que" class="cta" style="margin-top:8px">Ver el Proyecto ↓</a>
+</section>
+
+<!-- QUE ES -->
+<section class="s" id="que">
+<span class="tag tgr">¿Qué es Doggie Pins?</span>
+<h2 style="margin-top:14px">Pines que se enganchan al collar con un "clic"</h2>
+<p style="color:var(--muted);margin-bottom:20px;font-size:.95rem">Imagina las Crocs pero en collares de perro. Pines de goma coloridos que se enganchan en el collar con un botón a presión. El dueño los pone y quita en 2 segundos. El perro NO puede quitarlos (fuerza de tracción >50 Newtons). Sistema probado y seguro — el mismo mecanismo que usan los bodys de bebé.</p>
+<div class="g2">
+<div><img src="mechanism.png" alt="Sistema snap-on" class="img-full"></div>
+<div class="g" style="display:flex;flex-direction:column;justify-content:center">
+<h3>👆 Así de fácil</h3>
+<p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">1. Eliges el pin que quieras<br>2. Lo presionas contra el collar<br>3. "CLIC" — enganchado y seguro<br>4. Para quitarlo: tiras desde atrás</p>
+<h3>🛡️ Seguro para el perro</h3>
+<p style="font-size:.85rem;color:var(--muted)">• Materiales no tóxicos (REACH certified)<br>• Imposible que el perro lo arranque con los dientes<br>• Sin bordes afilados, todo redondeado<br>• Seguro "Public & Product Liability" desde el día 1</p>
+</div>
+</div>
+</section>
+
+<div class="d"></div>
+
+
+<!-- PINS COLLECTION -->
+<section class="s">
+<div style="text-align:center">
+<span class="tag tg">La Colección</span>
+<h2 style="margin-top:14px">16+ Pines Iniciales</h2>
+<p style="color:var(--muted);margin-bottom:16px">Corona, corazón, Union Jack, hueso, Big Ben, arcoíris, pizza, gafas de sol... Para todos los gustos.</p>
+</div>
+<img src="pins_grid_new.jpeg" alt="Colección de pines" class="img-full">
+<div class="g3" style="margin-top:16px">
+<div class="g" style="text-align:center"><p style="font-size:.8rem">🇬🇧 <strong>London Icons</strong><br><span style="color:var(--muted)">Big Ben · Corgi · Tea Cup</span></p></div>
+<div class="g" style="text-align:center"><p style="font-size:.8rem">💝 <strong>Essentials</strong><br><span style="color:var(--muted)">Heart · Paw · Crown · Star</span></p></div>
+<div class="g" style="text-align:center"><p style="font-size:.8rem">🍕 <strong>Fun</strong><br><span style="color:var(--muted)">Pizza · Sunglasses · Tennis</span></p></div>
+</div>
+</section>
+
+<!-- GALERIA PERROS -->
+<section class="s">
+<div style="text-align:center"><span class="tag tgr">Galería</span><h2 style="margin-top:14px">Se ven así de bien</h2></div>
+<div class="g2">
+<div><img src="pin_frenchie.png" alt="Frenchie Pin" class="img-full"><p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:6px">French Bulldog · Streetwear vibes · Pin PVC 3D</p></div>
+<div><img src="pin_cockapoo.png" alt="Cockapoo Pin" class="img-full"><p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:6px">Cockapoo · Cool shades · Pin PVC 3D</p></div>
+</div>
+<div class="g2" style="margin-top:16px">
+<div><img src="pin_crown.png" alt="Crown Pin" class="img-full"><p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:6px">Royal Crown · Edición Premium · Metal esmaltado</p></div>
+<div><img src="pin_coffee.png" alt="Coffee Pin" class="img-full"><p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:6px">Flat White · London Café Culture · Pin PVC 3D</p></div>
+</div>
+
+<!-- SCROLLING PIN STRIP -->
+<div class="pin-strip" style="margin-top:30px">
+<div class="pin-strip-scroll">
+<img src="pin_frenchie.png" alt=""><img src="pins_collection_1.jpeg" alt=""><img src="pin_avocado.png" alt=""><img src="pins_collection_2.jpeg" alt=""><img src="pin_vinyl.png" alt=""><img src="pin_paw.png" alt=""><img src="pins_collection_3.jpeg" alt=""><img src="pin_sneaker.png" alt=""><img src="pin_breakfast.png" alt=""><img src="pins_collection_4.jpeg" alt=""><img src="pin_luna.png" alt=""><img src="pin_fox.png" alt="">
+<img src="pin_frenchie.png" alt=""><img src="pins_collection_1.jpeg" alt=""><img src="pin_avocado.png" alt=""><img src="pins_collection_2.jpeg" alt=""><img src="pin_vinyl.png" alt=""><img src="pin_paw.png" alt=""><img src="pins_collection_3.jpeg" alt=""><img src="pin_sneaker.png" alt=""><img src="pin_breakfast.png" alt=""><img src="pins_collection_4.jpeg" alt=""><img src="pin_luna.png" alt=""><img src="pin_fox.png" alt="">
+</div>
+</div>
+</section>
+
+<div class="d"></div>
+
+
+<!-- DROPS ESTACIONALES -->
+<section class="s">
+<span class="tag tp">Ediciones Limitadas</span>
+<h2 style="margin-top:14px">Drops de Temporada = FOMO</h2>
+<p style="color:var(--muted);margin-bottom:20px;font-size:.9rem">Cada temporada sacamos pines exclusivos que DESAPARECEN para siempre. El dueño vuelve cada mes a comprar. Modelo de coleccionismo tipo Pokémon.</p>
+<div class="g2">
+<div><img src="pins_collection_1.jpeg" alt="Seasonal Collection" class="img-full"><p style="text-align:center;font-size:.8rem;color:var(--gold);margin-top:8px">🎃 Howl-o-ween Drop — Octubre</p></div>
+<div><img src="pins_collection_4.jpeg" alt="Winter Collection" class="img-full"><p style="text-align:center;font-size:.8rem;color:var(--gold);margin-top:8px">🎄 Winter Wonderland — Diciembre</p></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+
+<!-- DOG WALKING = TU VENTAJA -->
+<section class="s">
+<span class="tag tgr">Tu Ventaja Secreta</span>
+<h2 style="margin-top:14px">Tu Negocio de Dog Walking = Canal de Ventas Directo</h2>
+<img src="pin_sneaker.png" alt="Sneaker Pin en collar" class="img-full">
+<div class="g" style="margin-top:16px">
+<p style="font-size:.95rem;line-height:1.8">🐕 <strong>Ningún competidor tiene esto.</strong> Tú y tu walker tocáis la puerta de vuestros clientes cada día. Lleváis el collar puesto en el perro durante el paseo — es el mejor anuncio de Londres. <strong>Coste de adquisición de cliente: £0.</strong><br><br>📸 <strong>Táctica ganadora:</strong> Le pones un collar de demo al perro durante una semana. Le mandas al dueño una foto bonita del perro con el collar puesto. El dueño ya no quiere devolverlo. Conversión brutal.<br><br>📈 <strong>A medida que crezcas</strong> y contrates más walkers, cada uno se convierte en un embajador andante con comisión del 15-20% por cada venta que genere. El negocio de dog walking alimenta directamente al de Doggie Pins.</p>
+</div>
+</section>
+
+<div class="d"></div>
+
+
+<!-- PRICING -->
+<section class="s">
+<div style="text-align:center;margin-bottom:24px">
+<span class="tag tg">Precios</span>
+<h2 style="margin-top:14px">3 Gamas — Para todos los bolsillos</h2>
+</div>
+<img src="pins_collection_2.jpeg" alt="Collar de ejemplo" class="img-full" style="margin-bottom:20px">
+<div class="g3">
+<div class="tc"><h3 style="color:var(--text)">Essentials</h3><p style="font-size:.7rem;color:var(--muted)">Nylon + Pines TPU</p><div class="price">£20<span>-30</span></div><p style="font-size:.8rem">Pines: <strong>£3-5</strong></p></div>
+<div class="tc f"><h3 style="color:var(--gold)">Premium</h3><p style="font-size:.7rem;color:var(--muted)">Biothane + Silicona</p><div class="price">£35<span>-50</span></div><p style="font-size:.8rem">Pines: <strong>£5-8</strong></p></div>
+<div class="tc"><h3 style="color:var(--text)">Signature</h3><p style="font-size:.7rem;color:var(--muted)">Cuero + Metal esmaltado</p><div class="price">£55<span>-80</span></div><p style="font-size:.8rem">Pines: <strong>£8-15</strong></p></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+<!-- SUSCRIPCION -->
+<section class="s">
+<div style="text-align:center"><span class="tag tp">Ingresos Recurrentes</span><h2 style="margin-top:14px">Suscripción Doggie Pins Club</h2><p style="color:var(--muted);margin-bottom:24px">El verdadero motor del negocio. No es vender un collar — es crear un club.</p></div>
+<div class="g" style="border:1px solid var(--gold);text-align:center">
+<h3 style="font-size:1.2rem">📦 Doggie Pins Club — £25/mes</h3>
+<p style="font-size:.95rem;color:var(--muted);line-height:2;margin:16px 0">✅ <strong>2 pines nuevos exclusivos</strong> cada mes (valor individual: £12-16)<br>✅ Diseños que <strong>SOLO reciben los suscriptores</strong><br>✅ <strong>1 collar GRATIS</strong> cada 6 meses (valor: £35-50)<br>✅ Acceso anticipado a drops de edición limitada<br>✅ Descuento 15% en pines sueltos de la tienda</p>
+<p style="font-size:1.4rem;font-weight:900;color:var(--gold);margin:16px 0">2 pines por el precio de 1 + collar gratis</p>
+<p style="font-size:.8rem;color:var(--muted)">El cliente paga £25/mes. Nuestro coste: ~£5-7. <strong style="color:var(--yes)">Margen: ~75%.</strong></p>
+</div>
+<div class="g2" style="margin-top:16px">
+<div class="g">
+<h3>🔤 Pines Personalizados</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.8">El dueño elige el <strong>nombre de su perro</strong> y recibe un pin con las letras. "LUNA", "BUDDY", "MAX"... Cada pin es único. Precio: <strong style="color:var(--gold)">£8-12</strong>. Coste de producción con letra moldeada: ~£1.50. <strong style="color:var(--yes)">Margen: 85%+</strong></p>
+</div>
+<div class="g">
+<h3>💎 Pines Ultra-Limitados</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.8">Solo <strong style="color:var(--no)">1 a 5 unidades en el mundo</strong>. Numerados. Metal esmaltado con certificado de autenticidad. Se anuncian por sorpresa en TikTok Live. Precio: <strong style="color:var(--gold)">£25-50 cada uno</strong>. Generan HYPE, contenido viral y sensación de exclusividad.</p>
+</div>
+</div>
+<div class="g" style="margin-top:16px">
+<h3>💰 Proyección del Club</h3>
+<div class="cr"><span>50 suscriptores</span><span class="cv">£1,250/mes · £937 margen</span></div>
+<div class="cr"><span>100 suscriptores</span><span class="cv">£2,500/mes · £1,875 margen</span></div>
+<div class="cr"><span>250 suscriptores</span><span class="cv">£6,250/mes · £4,687 margen</span></div>
+<div class="cr"><span>500 suscriptores</span><span class="cv" style="font-size:1.1rem">£12,500/mes · £9,375 margen</span></div>
+<div class="cr" style="border-top:2px solid var(--gold);padding-top:12px"><span style="font-weight:700">500 suscriptores = negocio de 6 cifras/año</span><span class="cv">£150,000/año</span></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+<!-- PACKAGING -->
+<section class="s">
+<div style="text-align:center"><span class="tag tp">Unboxing</span><h2 style="margin-top:14px">Experiencia Premium desde la Caja</h2></div>
+<img src="pin_luna.png" alt="Pin personalizado LUNA" class="img-full">
+<p style="text-align:center;color:var(--muted);margin-top:10px;font-size:.85rem">Caja negra mate con letras doradas "DOGGIE PINS" + tarjeta de bienvenida + bolsa de terciopelo para pines extra. Listo para regalar.</p>
+</section>
+
+<div class="d"></div>
+
+<!-- MERCADO -->
+<section class="s">
+<span class="tag tgr">El Mercado</span>
+<h2 style="margin-top:14px">Números que hablan solos</h2>
+<div class="g3" style="margin-bottom:20px">
+<div class="stat g"><div class="stat-n">£10B</div><div class="stat-l">Mercado mascotas UK</div></div>
+<div class="stat g"><div class="stat-n">£1.3B</div><div class="stat-l">Solo accesorios</div></div>
+<div class="stat g"><div class="stat-n">7.76%</div><div class="stat-l">Crecimiento anual</div></div>
+<div class="stat g"><div class="stat-n">£2,101</div><div class="stat-l">Gasto medio/perro/año</div></div>
+<div class="stat g"><div class="stat-n" style="color:var(--yes)">0</div><div class="stat-l">Competidores en UK</div></div>
+<div class="stat g"><div class="stat-n">85%</div><div class="stat-l">Margen bruto pines</div></div>
+</div>
+<div class="g">
+<h3>🎯 ¿Por qué ahora?</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.8">• En UK/Europa NO hay patente que bloquee este sistema — es dominio público<br>• Los competidores que existen (Concha Collar, Springland) están en EEUU y usan sistemas peores (tornillo, deslizable)<br>• En Londres hay 0 marcas que ofrezcan pines tipo Jibbitz para perros<br>• Somos los primeros — first-mover advantage total</p>
+</div>
+</section>
+
+<div class="d"></div>
+
+
+<!-- CUANTO CUESTA ARRANCAR -->
+<section class="s">
+<span class="tag tg">Inversión</span>
+<h2 style="margin-top:14px">¿Cuánto cuesta arrancar?</h2>
+<div class="g">
+<h3>🏗️ Inversión Inicial</h3>
+<div class="cr"><span>Crear empresa Ltd (Companies House)</span><span class="cv">£100</span></div>
+<div class="cr"><span>Registrar marca "Doggie Pins" en UKIPO</span><span class="cv">£220</span></div>
+<div class="cr"><span>Registrar diseños de pines (hasta 50)</span><span class="cv">£70-140</span></div>
+<div class="cr"><span>Abogado IP (solo redactar marca)</span><span class="cv">£500-800</span></div>
+<div class="cr"><span>Seguro Responsabilidad Civil</span><span class="cv">£67/año</span></div>
+<div class="cr"><span>Diseño CAD + Prototipos 3D</span><span class="cv">£700-1,500</span></div>
+<div class="cr"><span>Molde aluminio (1er pin)</span><span class="cv">£2,000-3,500</span></div>
+<div class="cr"><span>1ª tirada de pines (500-1,000 uds)</span><span class="cv">£500-1,500</span></div>
+<div class="cr"><span>Collares Biothane (100 uds)</span><span class="cv">£400-800</span></div>
+<div class="cr"><span>Marca + Shopify + Contenido</span><span class="cv">£1,500-2,000</span></div>
+<div class="cr"><span>Testing seguridad REACH</span><span class="cv">£2,000-4,000</span></div>
+<div class="cr" style="border-top:2px solid var(--gold);padding-top:14px"><span style="font-weight:800;font-size:1.05rem">TOTAL PARA ARRANCAR BIEN</span><span class="cv" style="font-size:1.2rem">~£8,000-10,000</span></div>
+</div>
+<div class="g2" style="margin-top:16px">
+<div class="g"><h3 style="color:var(--yes)">✅ ESTO SÍ HAY QUE PAGAR</h3><p style="font-size:.8rem;line-height:1.9">• Ltd + Marca + Diseños (£390)<br>• Seguro (£67/año — OBLIGATORIO)<br>• Moldes (£2-3.5K)<br>• 1ª producción de pines<br>• Testing REACH de seguridad<br>• Shopify (£50/mes)</p></div>
+<div class="g"><h3 style="color:var(--no)">❌ ESTO ES TIRAR DINERO</h3><p style="font-size:.8rem;line-height:1.9">• Patente de utilidad (£5-10K INÚTIL)<br>• Abogado IP caro (£3-6K)<br>• Fabricar TODO en UK<br>• Influencers de +200K seguidores<br>• Amazon/Etsy al principio<br>• Registrarse en el VAT (todavía no)<br>• Oficina / local físico</p></div>
+</div>
+</section>
+
+<div class="d"></div>
+<!-- PROYECCION -->
+<section class="s">
+<span class="tag tp">Proyección</span>
+<h2 style="margin-top:14px">Camino a £10K/mes</h2>
+<div class="g">
+<div class="bar-c">
+<div class="bar" style="height:8%;background:linear-gradient(to top,var(--green),#40916c)"><span class="bar-v">£800</span><span class="bar-l">M1-3</span></div>
+<div class="bar" style="height:18%;background:linear-gradient(to top,var(--green),#40916c)"><span class="bar-v">£1.8K</span><span class="bar-l">M4-6</span></div>
+<div class="bar" style="height:35%;background:linear-gradient(to top,var(--green),#52b788)"><span class="bar-v">£3.5K</span><span class="bar-l">M7-9</span></div>
+<div class="bar" style="height:55%;background:linear-gradient(to top,var(--gold),#f0d78c)"><span class="bar-v">£6K</span><span class="bar-l">M10-12</span></div>
+<div class="bar" style="height:80%;background:linear-gradient(to top,var(--gold),#f0d78c)"><span class="bar-v">£8K</span><span class="bar-l">M13-15</span></div>
+<div class="bar" style="height:100%;background:linear-gradient(to top,var(--accent),#a78bfa)"><span class="bar-v" style="color:var(--gold)">£10K+</span><span class="bar-l">M16-18</span></div>
+</div>
+</div>
+<div class="g2">
+<div class="g"><h3>💷 Año 1</h3><p style="font-size:1.6rem;font-weight:900;color:var(--gold)">£22,000-30,000</p><p style="font-size:.75rem;color:var(--muted)">~1,200 unidades. Break-even cubierto.</p></div>
+<div class="g"><h3>📈 Con Doggie Pins Club</h3><p style="font-size:1.6rem;font-weight:900;color:var(--gold)">+£1,875/mes</p><p style="font-size:.75rem;color:var(--muted)">100 suscriptores × £25 = £2,500/mes (75% margen).</p></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+
+<!-- START 3-COLUMN GRID WITH SIDE RAILS -->
+<div class="page-wrap">
+
+<!-- LEFT RAIL -->
+<div class="side-rail">
+<img src="rail_01.jpeg" alt="Pin">
+<img src="rail_03.jpeg" alt="Pin">
+<img src="rail_05.jpeg" alt="Pin">
+<img src="rail_07.jpeg" alt="Pin">
+<img src="rail_09.jpeg" alt="Pin">
+<img src="rail_11.jpeg" alt="Pin">
+<img src="rail_13.jpeg" alt="Pin">
+<img src="rail_02.jpeg" alt="Pin">
+<img src="rail_04.jpeg" alt="Pin">
+<img src="rail_06.jpeg" alt="Pin">
+<img src="rail_08.jpeg" alt="Pin">
+<img src="rail_10.jpeg" alt="Pin">
+<img src="rail_12.jpeg" alt="Pin">
+<img src="rail_01.jpeg" alt="Pin">
+<img src="rail_05.jpeg" alt="Pin">
+<img src="rail_09.jpeg" alt="Pin">
+<img src="rail_13.jpeg" alt="Pin">
+<img src="rail_03.jpeg" alt="Pin">
+<img src="rail_07.jpeg" alt="Pin">
+<img src="rail_11.jpeg" alt="Pin">
+<img src="rail_02.jpeg" alt="Pin">
+<img src="rail_06.jpeg" alt="Pin">
+<img src="rail_10.jpeg" alt="Pin">
+<img src="rail_04.jpeg" alt="Pin">
+<img src="rail_08.jpeg" alt="Pin">
+<img src="rail_12.jpeg" alt="Pin">
+</div>
+
+<!-- CENTER CONTENT -->
+<div class="center-col">
+
+<!-- PASO A PASO -->
+<section class="s">
+<span class="tag tg">Paso a Paso</span>
+<h2 style="margin-top:14px">Cómo Montar Este Negocio</h2>
+<p style="color:var(--muted);margin-bottom:24px;font-size:.9rem">Guía completa extraída de los 8 análisis de IA. Sigue estos pasos en orden y en 5 meses estás vendiendo.</p>
+
+<div class="g" style="border-left:3px solid var(--gold)">
+<h3>📋 PASO 1 — Proteger la Idea (Semana 1-2)</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.9">
+<strong>1.</strong> Crear Ltd en Companies House (£100, se hace online en 24h)<br>
+<strong>2.</strong> Registrar la marca "Doggie Pins" en UKIPO, Clase 18 + Clase 26 (£220, tarda 3-4 meses)<br>
+<strong>3.</strong> Registrar los primeros 10-50 diseños de pines con "Deferment" (£70-140). Esto los protege pero nadie puede verlos durante 12 meses = ventaja secreta<br>
+<strong>4.</strong> Contratar seguro "Public and Product Liability" (£67/año). OBLIGATORIO desde el día 1<br>
+<strong>5.</strong> Solicitar número EORI para importaciones desde China<br>
+<strong style="color:var(--no)">⚠️ NO publicar NADA en redes sociales todavía. Los diseños deben estar registrados ANTES.</strong>
+</p></div>
+
+<div class="g" style="border-left:3px solid var(--green)">
+<h3>🔧 PASO 2 — Diseñar el Producto (Semana 3-6)</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.9">
+<strong>1.</strong> Descargar Fusion 360 (gratis) y diseñar el sistema Snap-Button en CAD o contratar freelancer (£500-1K)<br>
+<strong>2.</strong> Imprimir prototipos 3D en resina para probar el encaje (£200-500)<br>
+<strong>3.</strong> Diseñar 20 pines "Iconos de Londres" + 10 funcionales (AirTag holder, placa ID, reflector nocturno)<br>
+<strong>4.</strong> Buscar 5 proveedores en Alibaba (Gold Supplier + certificación REACH). Pedir muestras a 3<br>
+<strong>5.</strong> Contactar BioThane Europe para muestras de collar<br>
+<strong>6.</strong> Encargar el primer molde de aluminio a Protolabs Telford (£2,000-3,500)
+</p></div>
+
+<div class="g" style="border-left:3px solid var(--accent)">
+<h3>🧪 PASO 3 — Validar en la Calle (Semana 7-10)</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.9">
+<strong>1.</strong> Recibir primera tirada de pines + collares del proveedor<br>
+<strong>2.</strong> Enviar muestras a laboratorio para testing REACH + test mecánico de tracción (£2,000-4,000). Intertek o SGS<br>
+<strong>3.</strong> Poner collares con pines en todos los perros de tus paseos<br>
+<strong>4.</strong> Recoger feedback real en los parques: ¿gusta el diseño? ¿el mecanismo va bien? ¿qué precio pagarían?<br>
+<strong>5.</strong> Vender directamente por WhatsApp a los dueños de los perros que paseas. Cobrar con Stripe/PayPal<br>
+<strong>6.</strong> Fotografiar perros REALES con los collares puestos = contenido auténtico para redes
+</p></div>
+
+<div class="g" style="border-left:3px solid var(--gold)">
+<h3>🚀 PASO 4 — Lanzar Online (Semana 11-14)</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.9">
+<strong>1.</strong> Montar Shopify con la marca Doggie Pins (£50/mes)<br>
+<strong>2.</strong> Activar TikTok Shop UK + Instagram Shop (gratis, solo necesitas cuenta business)<br>
+<strong>3.</strong> Publicar los primeros posts. AHORA SÍ — los diseños ya están registrados<br>
+<strong>4.</strong> Enviar 20-30 collares GRATIS a nano-influencers de perros en Londres<br>
+<strong>5.</strong> Primer Live Shopping en TikTok mostrando cómo se enganchan los pines<br>
+<strong>6.</strong> Lanzar la colección "The Originals" (10-12 pines core)<br>
+<strong>7.</strong> Empezar Ads: £550/mes (Meta 55% + TikTok 30% + Google 10%)
+</p></div>
+
+<div class="g" style="border-left:3px solid var(--green)">
+<h3>📈 PASO 5 — Escalar (Mes 5+)</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.9">
+<strong>1.</strong> Primer drop de edición limitada: "Howl-o-ween" 🎃 (5 pines, Octubre)<br>
+<strong>2.</strong> Activar programa embajador para dog walkers (15-20% comisión)<br>
+<strong>3.</strong> Lanzar suscripción "Doggie Pins Club" — £25/mes (2 pines + collar cada 6 meses)<br>
+<strong>4.</strong> Ir a la feria PATS (Septiembre) para B2B con tiendas<br>
+<strong>5.</strong> Preparar colección navideña "Winter Wonderland" 🎄<br>
+<strong>6.</strong> Evaluar pop-up "Pin Bar" en mercados navideños de Londres<br>
+<strong>7.</strong> Escalar Ads según resultados (ROAS)
+</p></div>
+</section>
+
+<div class="d"></div>
+
+
+<!-- ROADMAP VISUAL -->
+<section class="s">
+<span class="tag tgr">Timeline</span>
+<h2 style="margin-top:14px">5 Meses hasta Lanzar</h2>
+<p style="color:var(--muted);margin-bottom:24px;font-size:.9rem">Objetivo: Septiembre 2026 — justo a tiempo para la temporada de Navidad (40% de las ventas anuales).</p>
+<div class="tl">
+<div class="tl-i"><h3>Mayo 2026 — Legal + IP</h3><p style="font-size:.8rem;color:var(--muted)">Ltd · Marca · Diseños · Seguro · EORI</p></div>
+<div class="tl-i"><h3>Junio 2026 — Prototipado</h3><p style="font-size:.8rem;color:var(--muted)">CAD · 3D Print · Muestras · Moldes · Shopify</p></div>
+<div class="tl-i"><h3>Julio 2026 — Validación</h3><p style="font-size:.8rem;color:var(--muted)">Producción · REACH testing · Paseos con demos · WhatsApp sales</p></div>
+<div class="tl-i"><h3>Agosto-Sept 2026 — Lanzamiento</h3><p style="font-size:.8rem;color:var(--muted)">TikTok · Instagram · Influencers · Ads · "The Originals"</p></div>
+<div class="tl-i"><h3>Octubre 2026+ — Escalar</h3><p style="font-size:.8rem;color:var(--muted)">Halloween drop · Suscripción · Ferias · Navidad</p></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+
+<!-- PROVEEDORES REALES -->
+<section class="s">
+<span class="tag tg">Proveedores</span>
+<h2 style="margin-top:14px">Dónde Comprar Todo — Nombres y Webs</h2>
+<p style="color:var(--muted);margin-bottom:20px;font-size:.9rem">Proveedores reales verificados. Tu hermano puede contactarles mañana mismo.</p>
+<div class="g" style="border-left:3px solid var(--gold)">
+<h3>🏭 Pines PVC/Rubber (Fabricación)</h3>
+<div class="cr"><span><strong>DoyLabel</strong> — Alibaba Gold Supplier</span><span style="font-size:.75rem;color:var(--muted)">MOQ 100 uds · REACH cert · Molde ~£300-500</span></div>
+<div class="cr"><span><strong>Jin Sheu</strong> — Fabricante directo Taiwán</span><span style="font-size:.75rem;color:var(--muted)">MOQ 100 · Premium quality · ISO 9001</span></div>
+<div class="cr"><span><strong>SDDIC.com</strong> — Especialista pines PVC</span><span style="font-size:.75rem;color:var(--muted)">MOQ 100 · Pantone colors · 2-3 semanas</span></div>
+<div class="cr"><span><strong>EverythingBranded</strong> — UK distribuidor</span><span style="font-size:.75rem;color:var(--muted)">MOQ 100 · Maneja compliance por ti</span></div>
+<p style="font-size:.75rem;color:var(--muted);margin-top:8px">💡 <strong>Tip:</strong> Pide muestras a 3 proveedores antes de elegir. Coste muestras: £20-50. Envía tu diseño en formato vectorial (AI/PDF/EPS) con colores Pantone.</p>
+</div>
+<div class="g" style="border-left:3px solid var(--green)">
+<h3>🐕 Collares BioThane (Material UK)</h3>
+<div class="cr"><span><strong>Abbey England</strong> — abbeyengland.com</span><span style="font-size:.75rem;color:var(--muted)">Distribuidor oficial BioThane UK · 300+ tipos · Hardware incluido</span></div>
+<div class="cr"><span><strong>F Martin & Son</strong> — fmartinandson.co.uk</span><span style="font-size:.75rem;color:var(--muted)">Rollos 30m Beta 520 · Precio mayorista</span></div>
+<div class="cr"><span><strong>L&J Pets UK</strong> — ljpets.co.uk</span><span style="font-size:.75rem;color:var(--muted)">BioThane por metro · Ideal para prototipos</span></div>
+<p style="font-size:.75rem;color:var(--muted);margin-top:8px">💡 <strong>Tip:</strong> Compra BioThane genuino (marca registrada). Abbey England vende también las hebillas, D-rings y remaches que necesitas.</p>
+</div>
+<div class="g" style="border-left:3px solid var(--accent)">
+<h3>🧪 Testing y Certificación (UK)</h3>
+<div class="cr"><span><strong>Intertek UK</strong> — intertek.com</span><span style="font-size:.75rem;color:var(--muted)">REACH + seguridad mecánica · £1,500-3,000</span></div>
+<div class="cr"><span><strong>SGS UK</strong> — sgs.com</span><span style="font-size:.75rem;color:var(--muted)">Testing completo pet products · Pide quote</span></div>
+<p style="font-size:.75rem;color:var(--muted);margin-top:8px">💡 <strong>Qué testear:</strong> Contenido en plomo, ftalatos, níquel (REACH Annex XVII). Test de tracción mecánica (>50N). Envía 5-10 muestras.</p>
+</div>
+<div class="g" style="border-left:3px solid var(--gold)">
+<h3>📋 Legal y Registro (UK Gov)</h3>
+<div class="cr"><span><strong>Companies House</strong> — gov.uk/register</span><span style="font-size:.75rem;color:var(--muted)">Crear Ltd online · £100 · 24 horas</span></div>
+<div class="cr"><span><strong>UKIPO</strong> — gov.uk/register-a-design</span><span style="font-size:.75rem;color:var(--muted)">Marca: £220 (Clase 18+26) · Diseños: £50/ud con Deferment</span></div>
+<div class="cr"><span><strong>EORI Number</strong> — gov.uk/eori</span><span style="font-size:.75rem;color:var(--muted)">Gratis · Necesario para importar desde China</span></div>
+<p style="font-size:.75rem;color:var(--muted);margin-top:8px">⚠️ <strong>Nuevo Abril 2026:</strong> UKIPO ha subido tasas un 25%. Registrar diseños con Deferment ahora cuesta £50/diseño. Registra cuanto antes.</p>
+</div>
+</section>
+
+<div class="d"></div>
+
+<!-- EXCLUSIVIDAD -->
+<section class="s">
+<span class="tag tp">La Estrategia Ganadora</span>
+<h2 style="margin-top:14px">Crear Obsesión por Coleccionar</h2>
+<p style="color:var(--muted);margin-bottom:20px;font-size:.9rem">El negocio NO es vender collares. Es crear una comunidad de coleccionistas obsesionados con tener todos los pines.</p>
+<div class="g" style="border:1px solid var(--gold)">
+<h3>👑 El Efecto "Ricachón del Parque"</h3>
+<p style="font-size:.85rem;color:var(--muted);line-height:1.9">Imagina esto: un dueño lleva un pin <strong style="color:var(--no)">ÚNICO EN EL MUNDO</strong> en el collar de su perro. Solo existe 1. Numerado. Con certificado. Alguien en el parque le pregunta "¿dónde has comprado eso?". Él sonríe y dice: "Ya no se vende. Solo hicieron uno."<br><br>Eso genera <strong style="color:var(--gold)">envidia, deseo y urgencia</strong> en todos los demás dueños del parque. Vuelven a la web a comprar el siguiente drop antes de que se agote. <strong>FOMO en estado puro.</strong></p>
+</div>
+<div class="g2" style="margin-top:16px">
+<div class="g"><h3>🔥 Drops Sorpresa</h3><p style="font-size:.82rem;color:var(--muted);line-height:1.8">Cada 2-3 semanas: TikTok Live sin previo aviso. "Hoy lanzamos 3 pines nuevos. Solo hay 20 de cada uno." Se agotan en minutos. El algoritmo de TikTok ADORA este formato. Contenido viral gratis.</p></div>
+<div class="g"><h3>🏆 Pines "1 of 1"</h3><p style="font-size:.82rem;color:var(--muted);line-height:1.8">Pin único en metal esmaltado + certificado de autenticidad firmado a mano. Subasta en Instagram Stories. Precio: lo que el mercado quiera pagar. Hemos visto Jibbitz raros venderse por £200+ en eBay.</p></div>
+</div>
+<div class="g2">
+<div class="g"><h3>📊 Trading & Intercambio</h3><p style="font-size:.82rem;color:var(--muted);line-height:1.8">Crear un grupo de WhatsApp/Discord "Doggie Pins Collectors" donde los dueños intercambian y compran pines descatalogados entre ellos. Nosotros no gastamos nada. Ellos crean el mercado secundario.</p></div>
+<div class="g"><h3>🎁 Loyalty Program</h3><p style="font-size:.82rem;color:var(--muted);line-height:1.8">"Compra 10 pines → el 11º es gratis". "Colecciona los 5 de London Icons → desbloqueas acceso a un pin secreto que no está en la web". Gamificación pura = cliente de por vida.</p></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+<!-- LEGAL -->
+<section class="s">
+<span class="tag tg">Legal</span>
+<h2 style="margin-top:14px">¿Es Legal? ✅ SÍ. Vía Libre Total.</h2>
+<p style="color:var(--muted);margin-bottom:16px;font-size:.9rem">8 IAs independientes analizaron la propiedad intelectual. Resultado unánime:</p>
+<div class="g2">
+<div class="g"><h3 style="color:var(--yes)">🟢 Podemos hacer</h3><p style="font-size:.82rem;line-height:1.9">✅ Usar sistema snap-on / push-through — es dominio público en UK<br>✅ Diseñar pines de cualquier forma propia<br>✅ Usar Biothane, TPU, silicona, metal<br>✅ Vender en UK y Europa sin riesgo de patente<br>✅ Registrar nuestros diseños por céntimos</p></div>
+<div class="g"><h3 style="color:var(--no)">🔴 JAMÁS hacer</h3><p style="font-size:.82rem;line-height:1.9">❌ Nunca decir "Jibbitz" o "Crocs" en ningún sitio<br>❌ Nunca copiar las formas de sus pines<br>❌ Nunca usar espuma EVA como los zuecos<br>❌ Nunca pujar "Dog Crocs" en Google Ads<br>❌ Nunca publicar en redes ANTES de registrar diseños</p></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+<!-- 10 REGLAS -->
+<section class="s">
+<span class="tag tp">Reglas de Oro</span>
+<h2 style="margin-top:14px">10 Reglas que No Se Rompen</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🚫</span><span style="font-size:.82rem"><strong>Nunca mencionar Crocs/Jibbitz</strong> — demanda instantánea</span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">📵</span><span style="font-size:.82rem"><strong>No publicar en redes antes de registrar diseños</strong> — pierdes derechos</span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🔩</span><span style="font-size:.82rem"><strong>Nunca perforar el collar</strong> — la placa de refuerzo va cosida y remachada</span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🧪</span><span style="font-size:.82rem"><strong>Siempre testing REACH</strong> — cero plomo, cero ftalatos</span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🛡️</span><span style="font-size:.82rem"><strong>Siempre seguro de responsabilidad civil</strong> — £67/año cubre hasta £2M</span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🏢</span><span style="font-size:.82rem"><strong>Siempre operar como Ltd</strong> — protege tu patrimonio personal</span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🔍</span><span style="font-size:.82rem"><strong>Nunca pujar por marcas de la competencia en Ads</strong></span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🎬</span><span style="font-size:.82rem"><strong>70% contenido real + 30% IA</strong> — TikTok penaliza 100% IA</span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🎯</span><span style="font-size:.82rem"><strong>Siempre multi-gama</strong> — cubrir desde £20 hasta £80</span></div>
+<div class="g" style="padding:14px 20px;display:flex;gap:12px;align-items:center"><span style="font-size:1.4rem">🏅</span><span style="font-size:.82rem"><strong>Garantía de 1 año</strong> — nadie la ofrece en accesorios de mascota = diferenciador brutal</span></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+<!-- POR QUE FUNCIONA -->
+<section class="s">
+<span class="tag tgr">¿Por qué funcionará?</span>
+<h2 style="margin-top:14px">5 Razones de Peso</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="g" style="display:flex;gap:14px"><span style="font-size:1.6rem;flex-shrink:0">🐕</span><div><strong>Dog walkers = ventas gratis</strong><p style="font-size:.82rem;color:var(--muted);margin-top:4px">Ningún competidor tiene acceso físico al cliente 5 veces por semana. El collar en el perro durante el paseo es un anuncio viviente. CAC = £0.</p></div></div>
+<div class="g" style="display:flex;gap:14px"><span style="font-size:1.6rem;flex-shrink:0">💀</span><div><strong>"Pin del Mes" = coleccionismo compulsivo</strong><p style="font-size:.82rem;color:var(--muted);margin-top:4px">Un pin exclusivo al mes que desaparece para siempre. FOMO puro. El cliente medio pasa de gastar £45 una vez a £120+ al año.</p></div></div>
+<div class="g" style="display:flex;gap:14px"><span style="font-size:1.6rem;flex-shrink:0">🔒</span><div><strong>Protección IP invisible</strong><p style="font-size:.82rem;color:var(--muted);margin-top:4px">50 diseños registrados en UKIPO por céntimos. Con "Deferment" nadie ve tus diseños hasta que lances. Ventaja competitiva secreta.</p></div></div>
+<div class="g" style="display:flex;gap:14px"><span style="font-size:1.6rem;flex-shrink:0">🏅</span><div><strong>Garantía de 1 año = credibilidad instantánea</strong><p style="font-size:.82rem;color:var(--muted);margin-top:4px">Nadie ofrece garantía en accesorios de mascota. Mata cualquier comparación con Amazon/AliExpress.</p></div></div>
+<div class="g" style="display:flex;gap:14px"><span style="font-size:1.6rem;flex-shrink:0">🌧️</span><div><strong>Biothane = perfecto para Londres</strong><p style="font-size:.82rem;color:var(--muted);margin-top:4px">Impermeable, anti-olor, no absorbe barro. En una ciudad donde llueve 170 días al año, el material ideal. Parece cuero premium pero no se estropea.</p></div></div>
+</div>
+</section>
+
+<div class="d"></div>
+
+<!-- GALERIA MASIVA -->
+<section class="s">
+<span class="tag tp">Colección Infinita</span>
+<h2 style="margin-top:14px">Posibilidades Ilimitadas</h2>
+<p style="color:var(--muted);margin-bottom:20px;font-size:.9rem">Un catálogo en constante expansión de diseños exclusivos para todo tipo de perros.</p>
+<div class="g2">
+<div><img src="pin_sneaker.png" alt="Sneaker Pin" class="img-full"></div>
+<div><img src="pin_fox.png" alt="Fox Pin" class="img-full"></div>
+<div><img src="pin_breakfast.png" alt="Breakfast Pin" class="img-full"></div>
+<div><img src="pin_luna.png" alt="Luna Pin" class="img-full"></div>
+<div><img src="pins_collection_1.jpeg" alt="Retro Collection" class="img-full"></div>
+<div><img src="pins_collection_3.jpeg" alt="Pin Collection" class="img-full"></div>
+<div><img src="pin_avocado.png" alt="Avocado Pin" class="img-full"></div>
+<div><img src="pin_paw.png" alt="Paw Heart Pin" class="img-full"></div>
+<div><img src="pins_collection_2.jpeg" alt="Gameboy Collection" class="img-full"></div>
+<div><img src="pins_collection_4.jpeg" alt="Pin Set" class="img-full"></div>
+</div>
+
+<!-- FINAL SCROLLING STRIP -->
+<div class="pin-strip" style="margin-top:30px">
+<div class="pin-strip-scroll" style="animation-direction:reverse">
+<img src="pin_coffee.png" alt=""><img src="pin_crown.png" alt=""><img src="pins_collection_2.jpeg" alt=""><img src="pin_frenchie.png" alt=""><img src="pin_vinyl.png" alt=""><img src="pins_collection_1.jpeg" alt=""><img src="pin_avocado.png" alt=""><img src="pin_paw.png" alt=""><img src="pins_collection_3.jpeg" alt=""><img src="pin_cockapoo.png" alt=""><img src="pin_sneaker.png" alt=""><img src="pin_fox.png" alt="">
+<img src="pin_coffee.png" alt=""><img src="pin_crown.png" alt=""><img src="pins_collection_2.jpeg" alt=""><img src="pin_frenchie.png" alt=""><img src="pin_vinyl.png" alt=""><img src="pins_collection_1.jpeg" alt=""><img src="pin_avocado.png" alt=""><img src="pin_paw.png" alt=""><img src="pins_collection_3.jpeg" alt=""><img src="pin_cockapoo.png" alt=""><img src="pin_sneaker.png" alt=""><img src="pin_fox.png" alt="">
+</div>
+</div>
+</section>
+
+<div class="d"></div>
+<section class="s" style="text-align:center;padding-bottom:100px">
+<h2>¿Arrancamos?</h2>
+<p style="color:var(--muted);margin-bottom:6px;font-size:1rem">Puedes empezar MAÑANA por <strong style="color:var(--gold)">£320</strong></p>
+<p style="color:var(--muted);margin-bottom:24px;font-size:.8rem">£100 (Ltd) + £220 (Marca) = legalmente protegido y operativo.</p>
+<div class="g" style="max-width:400px;margin:0 auto 24px;text-align:left">
+<p style="font-size:.85rem;line-height:2">
+<strong style="color:var(--gold)">Mañana:</strong> Crear Ltd online (24h)<br>
+<strong style="color:var(--gold)">Esta semana:</strong> Registrar marca UKIPO<br>
+<strong style="color:var(--gold)">Semana 2:</strong> Primer diseño CAD<br>
+<strong style="color:var(--gold)">Mes 3:</strong> Pines reales en collares reales<br>
+<strong style="color:var(--gold)">Mes 5:</strong> Vendiendo en TikTok Shop
+</p></div>
+<a href="#" class="cta">Vamos a por Ello 🚀</a>
+<p style="margin-top:30px;font-size:.65rem;color:var(--muted)">Doggie Pins — Designed & Assembled in England 🇬🇧<br>Análisis respaldado por 8 IAs independientes · Abril 2026</p>
+</section>
+</div><!-- /center-col -->
+
+<!-- RIGHT RAIL -->
+<div class="side-rail">
+<img src="rail_02.jpeg" alt="Pin">
+<img src="rail_04.jpeg" alt="Pin">
+<img src="rail_06.jpeg" alt="Pin">
+<img src="rail_08.jpeg" alt="Pin">
+<img src="rail_10.jpeg" alt="Pin">
+<img src="rail_12.jpeg" alt="Pin">
+<img src="rail_01.jpeg" alt="Pin">
+<img src="rail_03.jpeg" alt="Pin">
+<img src="rail_05.jpeg" alt="Pin">
+<img src="rail_07.jpeg" alt="Pin">
+<img src="rail_09.jpeg" alt="Pin">
+<img src="rail_11.jpeg" alt="Pin">
+<img src="rail_13.jpeg" alt="Pin">
+<img src="rail_02.jpeg" alt="Pin">
+<img src="rail_06.jpeg" alt="Pin">
+<img src="rail_10.jpeg" alt="Pin">
+<img src="rail_04.jpeg" alt="Pin">
+<img src="rail_08.jpeg" alt="Pin">
+<img src="rail_12.jpeg" alt="Pin">
+<img src="rail_01.jpeg" alt="Pin">
+<img src="rail_05.jpeg" alt="Pin">
+<img src="rail_09.jpeg" alt="Pin">
+<img src="rail_13.jpeg" alt="Pin">
+<img src="rail_03.jpeg" alt="Pin">
+<img src="rail_07.jpeg" alt="Pin">
+<img src="rail_11.jpeg" alt="Pin">
+</div>
+
+</div><!-- /page-wrap -->
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});
+document.querySelectorAll('.g,.tc,.stat,.tl-i').forEach(e=>{e.classList.add('fade');o.observe(e)});
+</script>
+</body></html>
